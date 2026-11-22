@@ -22,7 +22,15 @@ public class SchoolProject {
         school.readFile("Applicants_Form.txt");
         
         //Display the total number of staff members
-        System.out.println("Ttotal staff members: " + school.getStaffMembers().size());
+        System.out.println("total staff members: " + school.getStaffMembers().size());
+        
+        school.sortStaffByAlphabet();
+        
+        System.out.println("\nStaff sorted by alphabethical order:");
+        
+        for(int i = 0; i < 20 && i < school.getStaffMembers().size(); i++){
+            System.out.println(school.getStaffMembers().get(i).getFullName());
+        }
     }
     
 }

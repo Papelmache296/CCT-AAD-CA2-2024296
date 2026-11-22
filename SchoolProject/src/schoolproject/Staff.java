@@ -10,6 +10,7 @@ package schoolproject;
  */
 public class Staff {
     
+    //Data needed for each staff
     private String firstName;
     private String lastName;       
     private String gender;
@@ -20,6 +21,7 @@ public class Staff {
     private String jobTitle;       
     private String company;       
  
+    //Constructor for each staff
     public Staff(String firstName, String lastName, String gender,String email, double salary, String department,
                  String position, String jobTitle, String company){
         
