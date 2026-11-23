@@ -129,7 +129,7 @@ public class School {
             }
         }
             
-            //add any remaining elements  from the lft list
+            //add any remaining elements  from the left list
             while(i < left.size()){
                 sorted.add(left.get(i));
                 i++;
@@ -143,5 +143,26 @@ public class School {
             
             return sorted;
         }
+    
+    public Staff searchStaff(String name, int left, int right){
+        //Find the middle position in the list
+        int middle = (left + right) / 2;
+        
+        // Get the staff member in the middle
+        Staff staff = staffMembers.get(middle);
+        
+        //Compare the result with the middle name
+        int compare = name.compareToIgnoreCase(staff.getFullName());
+        
+        if (compare == 0){
+        return staff;
+        }
+        
+        if(compare < 0){
+            return searchStaff(name, left, middle - 1);
+        }
+        
+        return searchStaff(name, middle + 1, right);
+    }
 }
 

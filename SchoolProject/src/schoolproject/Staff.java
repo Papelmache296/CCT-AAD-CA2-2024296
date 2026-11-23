@@ -36,7 +36,7 @@ public class Staff {
         this.company = company;
     
     }
-    
+       
     public String getFirstName(){
         return firstName;
     }
@@ -46,6 +46,14 @@ public class Staff {
     
     public String getFullName(){
             return firstName + " " + lastName;
+    }
+    
+    public String getJobTitle(){
+        return jobTitle;
+    }
+    
+    public String getDepartment(){
+        return department;
     }
 }
 

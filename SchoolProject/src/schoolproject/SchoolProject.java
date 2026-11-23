@@ -31,6 +31,18 @@ public class SchoolProject {
         for(int i = 0; i < 20 && i < school.getStaffMembers().size(); i++){
             System.out.println(school.getStaffMembers().get(i).getFullName());
         }
+        
+        System.out.println("\nSearching staff member:");
+        
+        Staff result = school.searchStaff("Alex Turner", 0, school.getStaffMembers().size() - 1);
+        
+        if(result != null){
+            System.out.println("Name: " + result.getFullName());
+            System.out.println("Job Title: " + result.getJobTitle());
+            System.out.println("Department: " + result.getDepartment());
+        }else{
+            System.out.println("Staff member not found.");
+        }
     }
     
 }
