@@ -16,10 +16,12 @@ import java.util.ArrayList;
 public class School {
     
     private ArrayList<Staff> staffMembers;
+    private ArrayList<Staff> newStaffMembers;  
     
     //constructor
     public School(){
         staffMembers = new ArrayList<>();
+        newStaffMembers = new ArrayList<>();
     }
     
     //Reads the file with the staff information
@@ -41,7 +43,7 @@ public class School {
                     continue;
                 }   
             
-                String[] data = line.split(",");
+                String[] data = line.split(",", -1);
                 
                 //Check if the line contains all 9 fields
                 if(data.length != 9){
@@ -67,7 +69,6 @@ public class School {
                 staffMembers.add(staff);
             }
             
-            reader.close();
             
             System.out.println("The File has been read Successfully");
                        
@@ -80,7 +81,7 @@ public class School {
         
         }
     }
-    
+    //returns the staff list
     public ArrayList<Staff> getStaffMembers(){
         return staffMembers;
     }
@@ -88,7 +89,7 @@ public class School {
     public void sortStaffByAlphabet(){
         staffMembers = mergeSort(staffMembers);
     }
-    
+    //Sorting method "Merge Sort"
     private ArrayList<Staff> mergeSort(ArrayList<Staff> list){
         //if the list has 0 or 1 element, it count as sorted and return the list
         if(list.size() <= 1){
@@ -144,7 +145,13 @@ public class School {
             return sorted;
         }
     
+    //Searching using "Binary Search"
     public Staff searchStaff(String name, int left, int right){
+        
+        //base case "Name not found"
+        if (left > right){
+            return null;
+        }
         //Find the middle position in the list
         int middle = (left + right) / 2;
         
@@ -157,12 +164,77 @@ public class School {
         if (compare == 0){
         return staff;
         }
-        
+        //search in the left half
         if(compare < 0){
             return searchStaff(name, left, middle - 1);
         }
-        
+        //search in the right half
         return searchStaff(name, middle + 1, right);
     }
+    
+    
+    //Checks if the Role"jobTitle" exists
+    public boolean staffRoleExists(String staffRole){
+    
+        for(int i = 0; i < staffMembers.size(); i++){
+        
+            if(staffMembers.get(i).getJobTitle().equalsIgnoreCase(staffRole)){
+                return true;
+            }
+        }
+        return false;
+    }
+    
+    //Checks if the department exists
+    public boolean departmentExists(String departmet){
+    
+        for(int i = 0; i < staffMembers.size(); i++){
+        
+            if(staffMembers.get(i).getDepartment().equalsIgnoreCase(departmet)){
+                return true;
+            }
+        }
+        return false;
+    }
+    
+    //method to add a new staff member
+    public void addStaff(String firstName, String lastName, String staffRole, String department){
+    
+        //Creates the new staff object
+        Staff newStaff = new Staff(
+        
+                firstName,
+                lastName,
+                "",
+                "",
+                0.0,
+                department,
+                "",
+                staffRole,
+                ""
+        );
+        
+        //adds the new record to the list
+        staffMembers.add(newStaff);
+        newStaffMembers.add(newStaff);
+        
+        //kep the list sorted alphabetically
+        sortStaffByAlphabet();
+        
+        System.out.println("Staff member added successfully");
+    }
+    
+    //displays the newlt added record
+    public void displayNewStaff(){
+        System.out.println("\nNew staff added: ");
+        
+        for(int i = 0; i < newStaffMembers.size(); i++){
+            
+            //Display the full name, te position and the department of the new record
+            System.out.println(newStaffMembers.get(i).getFullName() + " - " + newStaffMembers.get(i).getJobTitle() + " - " + newStaffMembers.get(i).getDepartment());
+  
+        }
+    }
+
 }
 

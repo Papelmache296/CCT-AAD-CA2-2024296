@@ -4,6 +4,8 @@
  */
 package schoolproject;
 
+
+
 /**
  *
  * @author sanch
@@ -14,6 +16,7 @@ public class SchoolProject {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
+        
        
         //Creates a School object
         School school = new School();
@@ -24,6 +27,9 @@ public class SchoolProject {
         //Display the total number of staff members
         System.out.println("total staff members: " + school.getStaffMembers().size());
         
+        Menu menu = new Menu();
+        
+        /*
         school.sortStaffByAlphabet();
         
         System.out.println("\nStaff sorted by alphabethical order:");
@@ -43,6 +49,39 @@ public class SchoolProject {
         }else{
             System.out.println("Staff member not found.");
         }
-    }
+        
+        System.out.println("\nAdd a new record");
+        
+        System.out.println("Enter the frist name: ");
+        String firstName = myKb.nextLine();
+        
+        System.out.println("Enter the last name: ");
+        String lastName = myKb.nextLine();
+        
+        System.out.println("Enter Staff Role: ");
+        String staffRole = myKb.nextLine();
+        
+        while(!school.staffRoleExists(staffRole)){
+            
+            System.out.println("Invalid staff role. Try again. ");
+            System.out.println("Enter staff role: ");
+            staffRole = myKb.nextLine();
+        }
+        
+        System.out.println("Enter Departmet:");
+        String department = myKb.nextLine();
+        
+        while(!school.departmentExists(department)){
+        
+            System.out.println("Invalid Department. Try again.");
+            System.out.println("Enter Department: ");
+            department = myKb.nextLine();
+        }
+        
+        school.addStaff(firstName, lastName, staffRole, department);
+        
+        school.displayNewStaff();
+    }*/
     
+}
 }
