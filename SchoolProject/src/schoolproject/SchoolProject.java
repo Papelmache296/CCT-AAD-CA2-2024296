@@ -26,8 +26,10 @@ public class SchoolProject {
         
         //Display the total number of staff members
         System.out.println("total staff members: " + school.getStaffMembers().size());
-        
+        //Creates a new menu
         Menu menu = new Menu();
+        
+        menu.menu(school);
         
         /*
         school.sortStaffByAlphabet();

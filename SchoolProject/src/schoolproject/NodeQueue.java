@@ -29,36 +29,39 @@ public class NodeQueue {
     
         //checks if queue is full
         if(size == capacity){
+            //doubles the capacity if needed
             capacity = capacity * 2;
             
             BinaryTree.Node[] newItem = new BinaryTree.Node[capacity];
             
-            //copie tbe nodes in the the array
+            //copie tbe nodes in the the array in the original order
             for(int i = 0; i < size; i++){
                 newItem[i] = item[(front + i) % item.length];
             }
-            
+            //Replaces the old array with the larger 
             item = newItem;
             front = 0;
             rear = size - 1;
         }
         
-        //adds new node
+        //finds next available position in the circular queue
         rear = (rear + 1) % capacity;
+        
+        //Stores the ne node at the rear and increases the queue size
         item[rear] = node;
         size++;
     
     }
     
-    //removes the first node
-    
+    //removes and return the first node
     public BinaryTree.Node dequeue(){
+        //checks if queue is empty
         if(size == 0){
             return null;
         }
-        
+        //stores node that will be removed
         BinaryTree.Node removeNode = item[front];
-        
+        //clears position and moves the new node to the front
         item[front] = null;
         front = (front + 1) % capacity;
         size--;
@@ -70,6 +73,5 @@ public class NodeQueue {
     public boolean isEmpty(){
         return size == 0;
     }
-    
-    
+       
 }
