@@ -74,7 +74,22 @@ public class Menu {
                     break;
                     
                 case BINARY_TREE:
-                    System.out.println("Creating binary tree....");
+                    
+                    BinaryTree tree = new BinaryTree();
+                    
+                    //insert all the staff into the tree
+                    for(int i = 0; i < school.getStaffMembers().size(); i++){
+                        tree.insert(school.getStaffMembers().get(i));
+                    }
+                    
+                    //Dsiplays the tree
+                    System.out.println("\nBinary Tree: ");
+                    tree.displayTree();
+                    
+                    //Dislay the height of the tree
+                    System.out.println("\nTree height: " + tree.getHeight());
+                    System.out.println("Total nodes: " + tree.coutNodes());
+                    
                     break;
                     
                 case EXIT:
