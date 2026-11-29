@@ -15,6 +15,7 @@ public class BinaryTree {
         String name;
         String staffRole;
         String department;
+        
         //Reference to the left and right child 
         Node left;
         Node right;
@@ -30,9 +31,9 @@ public class BinaryTree {
     //the first node in our tree
     Node root;
     
-    //insert staff using level order
+    //insert staff using level order insertion
     public void insert(Staff staff){
-    
+        //creates a new node
         Node newNode = new Node(staff);
         
         //if the tree is empty the node becomes the root
@@ -47,7 +48,7 @@ public class BinaryTree {
         //finds the first empty position
         while(!queue.isEmpty()){
         
-            //removes the first node from the queue
+            //removes the first node from the queue to inspect
             Node current = queue.dequeue();
             //inserts a new node in the left child if empty
             if(current.left == null){
@@ -79,8 +80,17 @@ public class BinaryTree {
         NodeQueue queue = new NodeQueue();
         queue.enqueue(root);
         
+        int level = 1;
+        
         //loops until all the nodes have been visited
         while(!queue.isEmpty()){
+            
+            int nodeLevel = queue.size();
+            
+            System.out.println("\nLevel " + level + ":");
+            
+            //Process the nodes per level
+            for(int i = 0; i < nodeLevel; i++){
             
             Node current = queue.dequeue();
             //display the infor stored in the current node
@@ -94,8 +104,10 @@ public class BinaryTree {
             if(current.right != null){
                 queue.enqueue(current.right);
             }
-        }     
+        }
+            level++;
     }
+}
     //calculates the height of the tree
     public int getHeight(Node node){
         //if a node is empty, the height is zero

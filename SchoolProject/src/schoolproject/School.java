@@ -42,7 +42,7 @@ public class School {
                 if(line.trim().isEmpty()){
                     continue;
                 }   
-            
+                //everythime a ",' appears, it treat it like a new field
                 String[] data = line.split(",", -1);
                 
                 //Check if the line contains all 9 fields
@@ -89,7 +89,7 @@ public class School {
     public void sortStaffByAlphabet(){
         staffMembers = mergeSort(staffMembers);
     }
-    //Sorting method "Merge Sort"
+    //divides the list and sorts its elements
     private ArrayList<Staff> mergeSort(ArrayList<Staff> list){
         //if the list has 0 or 1 element, it count as sorted and return the list
         if(list.size() <= 1){
@@ -107,19 +107,20 @@ public class School {
         left = mergeSort(left);
         right = mergeSort(right);
         
-        //combine both sorted halves
+        //combine both halves into one sorted list
         return merge(left, right);
     }
-    
+    //combine two sorted lists into one
     private ArrayList<Staff> merge(ArrayList<Staff> left, ArrayList<Staff> right){
         ArrayList<Staff> sorted = new ArrayList<>();
-        
+        //index to track positions in the list
         int i = 0;
         int j = 0;
         
         //compared the names from both lists
         while(i < left.size() && j < right.size()){
             
+            ////checks which name comes first in the alphabet
             if(left.get(i).getFullName().compareToIgnoreCase(right.get(j).getFullName()) <= 0){
                sorted.add(left.get(i));
                i++;
@@ -141,7 +142,7 @@ public class School {
                 sorted.add(right.get(j));
                 j++;
             }
-            
+            //return the final sorted list
             return sorted;
         }
     

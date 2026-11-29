@@ -73,5 +73,9 @@ public class NodeQueue {
     public boolean isEmpty(){
         return size == 0;
     }
+    
+    public int size(){
+        return size;
+    }
        
 }
