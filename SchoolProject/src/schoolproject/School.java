@@ -219,7 +219,7 @@ public class School {
         staffMembers.add(newStaff);
         newStaffMembers.add(newStaff);
         
-        //kep the list sorted alphabetically
+        //keep the list sorted alphabetically
         sortStaffByAlphabet();
         
         System.out.println("Staff member added successfully");

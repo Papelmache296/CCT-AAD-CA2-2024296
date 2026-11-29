@@ -34,7 +34,7 @@ public class NodeQueue {
             
             BinaryTree.Node[] newItem = new BinaryTree.Node[capacity];
             
-            //copie tbe nodes in the the array in the original order
+            //copie tbe nodes in the the array in the FIFO order
             for(int i = 0; i < size; i++){
                 newItem[i] = item[(front + i) % item.length];
             }

@@ -69,7 +69,7 @@ public class Menu {
                     break;
                     
                 case BINARY_TREE:
-                    
+                    //create a binary tree object
                     BinaryTree tree = new BinaryTree();
                     
                     //insert all the staff into the tree
